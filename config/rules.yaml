@@ -1,0 +1,21 @@
+# Starting values. The visit limit of 3 is a demo setting, not an independently tested limit.
+loitering:
+  threshold_seconds: 120
+  after_hours: { start: "22:00:00", end: "06:00:00", threshold_seconds: 60 }
+  max_sighting_gap_seconds: 5
+
+# Both must be met before we say someone or something has left.
+# The time limit helps stop a short run of missed detections from creating an extra visit.
+absence:
+  min_frames: 3
+  min_seconds: 10
+
+frequency:
+  - name: repeat_vehicle
+    kinds: [car, truck, van]
+    area: whole_site  # one trip can cross several zones, so count it once
+    window_hours: 24
+    alert_at_visits: 3
+
+emergency:
+  repeat_after_seconds: 300

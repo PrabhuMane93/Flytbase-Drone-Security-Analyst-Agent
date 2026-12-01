@@ -1,0 +1,10 @@
+id: repeat_visits_patrol_gap
+description: A matching truck is seen three times, with a patrol gap before each return. It may never have left.
+start_time: "2026-12-01T10:00:00+05:30"
+segments:
+  - { start: 0, end: 10, viewpoint: west, text: "Blue truck parked at car park (west)" }
+  - { start: 11, end: 40, viewpoint: plaza, text: "No activity" }
+  - { start: 41, end: 50, viewpoint: west, text: "Blue truck parked at car park (west)" }
+  - { start: 51, end: 80, viewpoint: plaza, text: "No activity" }
+  - { start: 81, end: 90, viewpoint: west, text: "Blue truck parked at car park (west)" }
+expected: { frequency: possible }

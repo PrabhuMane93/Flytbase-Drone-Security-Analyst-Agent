@@ -1,0 +1,10 @@
+[theme]
+base = "light"
+primaryColor = "#2a78d6"
+
+[server]
+# The app has no login, so only this computer can open it.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,10 @@
+id: repeat_visits_confirmed
+description: A matching truck visits three times. The drone can see the whole site and confirms it left each time.
+start_time: "2026-12-01T10:00:00+05:30"
+segments:
+  - { start: 0, end: 10, viewpoint: overview, text: "Blue Ford F150 parked at car park (west)" }
+  - { start: 11, end: 30, viewpoint: overview, text: "No activity" }
+  - { start: 31, end: 40, viewpoint: overview, text: "Blue truck parked at shaded path" }
+  - { start: 41, end: 60, viewpoint: overview, text: "No activity" }
+  - { start: 61, end: 70, viewpoint: overview, text: "Blue truck parked at car park (east)" }
+expected: { frequency: confirmed }

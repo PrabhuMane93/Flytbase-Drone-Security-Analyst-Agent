@@ -1,0 +1,7 @@
+Frames: 86400 (24.0 simulated hours at 1 frame per second)
+Total: 89.9 s, or 961 frames per second
+Median time per frame: first 10% 0.22 ms, last 10% 0.24 ms
+Slowest 1% of frames: over 5.19 ms
+Median search, trucks: 10.6 ms. Last 10 minutes: 0.2 ms
+Rebuild after a restart: 7.0 s
+Database size: 76.6 MB

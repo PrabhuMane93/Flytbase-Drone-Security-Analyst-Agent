@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local data: VIRAT terms limit sharing, so never commit footage or frames
+.DS_Store
+dataset/
+data/
+
+# The report is submitted separately
+report/

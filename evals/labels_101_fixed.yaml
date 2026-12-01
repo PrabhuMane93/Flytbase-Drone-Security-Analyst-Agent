@@ -1,0 +1,13 @@
+# Labels for VIRAT_S_000101 (fixed view). The key is the second in the video.
+# Labelled before Qwen's first results were viewed. A person reviewed all eight later.
+# people lists the main colour of each visible person's top.
+checked_by_person: true
+frames:
+  50: { people: [white, black, red, blue, blue, multicolour], vehicles: [] }
+  56: { people: [white, black, red, blue, blue, multicolour], vehicles: [] }
+  62: { people: [white, red, blue, black, blue, multicolour], vehicles: [grey car] }
+  70: { people: [white, red, blue, black, black, blue, multicolour], vehicles: [grey car] }
+  80: { people: [red, blue, white, black], vehicles: [grey car] }
+  90: { people: [red, blue, white, black], vehicles: [grey car] }
+  100: { people: [red, blue, white, black], vehicles: [grey car] }
+  109: { people: [red, blue, white], vehicles: [grey car] }

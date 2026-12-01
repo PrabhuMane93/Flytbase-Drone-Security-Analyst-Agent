@@ -1,0 +1,6 @@
+id: loitering_confirmed
+description: One person stays at the plaza for 2 minutes in daylight while the drone watches.
+start_time: "2026-12-01T14:00:00+05:30"
+segments:
+  - { start: 0, end: 120, viewpoint: plaza, text: "Person in red top standing near bollards" }
+expected: { loitering: confirmed }

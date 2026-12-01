@@ -1,0 +1,9 @@
+id: person_down_emergency
+description: Simulated emergency. Someone is on the ground, and one frame can't be read.
+start_time: "2026-12-01T16:00:00+05:30"
+segments:
+  - { start: 0, end: 3, viewpoint: west, text: "Person in white top walking at car park (west)" }
+  - { start: 4, viewpoint: west, text: "Person in white top lying on the ground at car park (west)" }
+  - { start: 5, viewpoint: west, text: "??? signal lost" }
+  - { start: 6, end: 9, viewpoint: west, text: "Person in white top lying on the ground at car park (west)" }
+expected: { person_down: unverified }

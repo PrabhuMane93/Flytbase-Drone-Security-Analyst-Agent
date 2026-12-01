@@ -1,0 +1,6 @@
+id: loitering_below_limit
+description: One person stays for 119 seconds, just under the daytime limit.
+start_time: "2026-12-01T14:00:00+05:30"
+segments:
+  - { start: 0, end: 119, viewpoint: plaza, text: "Person in red top standing near bollards" }
+expected: {}

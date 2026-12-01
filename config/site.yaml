@@ -1,0 +1,65 @@
+# Zones match the fixed view in VIRAT_S_000101 and VIRAT_S_000102 (1920x1080).
+# Drone positions are simulated. They are metres from a made-up origin, not GPS.
+name: Campus car park
+timezone: Asia/Kolkata  # demo setting; the real recording times are unknown
+position_tolerance_m: 3
+altitude_tolerance_m: 3
+max_telemetry_age_seconds: 5
+
+# Polygons are ground areas in full-frame pixels. Code uses them to choose zones.
+# They were drawn by eye from one frame of each video, so edges are approximate.
+# The left wall and top-right roof overhang hide parts of the scene.
+# "observed" only covers the visible ground in each zone.
+zones:
+  bollard_plaza:
+    name: Bollard plaza
+    # light concrete paving and path around the three yellow bollards
+    aliases: [bollards, plaza]
+    polygon: [[40, 425], [340, 345], [480, 310], [850, 245], [850, 335], [700, 345], [555, 410], [550, 450], [620, 470], [720, 490], [805, 512], [870, 540], [620, 540], [480, 555], [345, 592], [180, 642], [60, 600]]
+  shaded_path:
+    name: Shaded path
+    # short paved drive and grass next to the corner of the low brick building, right of the yellow bollards
+    aliases: [path]
+    polygon: [[555, 410], [700, 345], [850, 335], [870, 410], [960, 440], [960, 540], [870, 540], [805, 512], [720, 490], [620, 470], [550, 450]]
+  building_entrance:
+    name: Building entrance and bike racks
+    # dark glass doors, bicycle racks, and the paving and lawn beside them
+    aliases: [entrance, bike racks]
+    polygon: [[30, 265], [395, 200], [480, 155], [620, 155], [850, 180], [850, 245], [480, 310], [340, 345], [40, 425]]
+  car_park_west:
+    name: Car park (west)
+    # asphalt in the left half of the full scene, including the white striped parking bay
+    aliases: [west car park]
+    polygon: [[180, 642], [345, 592], [480, 555], [620, 540], [960, 540], [960, 1080], [100, 1080], [75, 730]]
+  car_park_east:
+    name: Car park (east)
+    # asphalt and grass verge in the right half of the full scene
+    aliases: [east car park]
+    polygon: [[960, 540], [1270, 540], [1920, 690], [1920, 1080], [960, 1080]]
+
+# An area combines zones. Absence needs every zone in it to be observed.
+areas:
+  whole_site:
+    name: Whole site
+    zones: [bollard_plaza, shaded_path, building_entrance, car_park_west, car_park_east]
+
+# A viewpoint only lists zones that fit fully inside its crop.
+viewpoints:
+  overview:
+    { x_m: 10, y_m: 20, altitude_m: 40, crop: [0, 0, 1920, 1080],
+      zones: [bollard_plaza, shaded_path, building_entrance, car_park_west, car_park_east] }
+  plaza:
+    { x_m: 0, y_m: 20, altitude_m: 15, crop: [0, 180, 960, 540], zones: [bollard_plaza, shaded_path] }
+  entrance:
+    { x_m: 0, y_m: 40, altitude_m: 15, crop: [0, 0, 960, 540], zones: [building_entrance] }
+  west:
+    { x_m: 0, y_m: 0, altitude_m: 15, crop: [0, 540, 960, 540], zones: [car_park_west] }
+  east:
+    { x_m: 20, y_m: 0, altitude_m: 15, crop: [960, 540, 960, 540], zones: [car_park_east] }
+
+# Simulated patrol. It repeats until the video ends.
+patrol_route:
+  - { viewpoint: plaza, seconds: 40 }
+  - { viewpoint: west, seconds: 30 }
+  - { viewpoint: east, seconds: 20 }
+  - { viewpoint: entrance, seconds: 16 }

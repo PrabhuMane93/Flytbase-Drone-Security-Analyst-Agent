@@ -1,0 +1,8 @@
+id: loitering_patrol_gap
+description: A matching person is seen before and after the drone checks another zone. They may have left in between.
+start_time: "2026-12-01T14:00:00+05:30"
+segments:
+  - { start: 0, end: 10, viewpoint: plaza, text: "Person in red top standing near bollards" }
+  - { start: 11, end: 139, viewpoint: west, text: "No activity" }
+  - { start: 140, end: 150, viewpoint: plaza, text: "Person in red top standing near bollards" }
+expected: { loitering: possible }
