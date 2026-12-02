@@ -7,6 +7,8 @@ This prototype looks for **loitering**, **repeat vehicle visits** and a possible
 - **The analyst agent checks its sources.** It can only cite frames returned by its tools for that question. This doesn't prove that they support the answer.
 - **A person approves every suggested action.** All actions are simulated.
 
+**Demo video:** [Google Drive](https://drive.google.com/file/d/1vZNWPNcBe13CvPjqk5Wg6VWWAsU8mlYf/view?usp=sharing)
+
 ## Main design choices
 
 | Choice | Why |
